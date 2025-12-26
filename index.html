@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Network Simulation UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<style>
+:root{
+  --green:#00ff66;
+  --dark:#020a05;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top, #062015 0%, #010603 60%),
+    var(--dark);
+  color:var(--green);
+  font-family: "Courier New", monospace;
+  min-height:100vh;
+}
+
+/* efek glow */
+.glow{
+  text-shadow:0 0 6px rgba(0,255,120,.8);
+}
+
+/* container utama */
+.wrap{
+  max-width:420px;
+  margin:30px auto;
+  padding:16px;
+  border:1px solid var(--green);
+  box-shadow:0 0 20px rgba(0,255,120,.35);
+  background:rgba(0,0,0,.55);
+}
+
+/* judul */
+.title{
+  font-size:22px;
+  border-bottom:1px solid var(--green);
+  padding-bottom:8px;
+  margin-bottom:14px;
+}
+
+/* input style */
+label{
+  font-size:13px;
+  opacity:.85;
+}
+
+input,select{
+  width:100%;
+  margin:6px 0 14px;
+  padding:10px;
+  background:black;
+  color:var(--green);
+  border:1px solid var(--green);
+  outline:none;
+}
+
+/* tombol */
+button{
+  width:100%;
+  padding:12px;
+  background:var(--green);
+  color:black;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 0 12px rgba(0,255,120,.8);
+}
+
+/* progress bar */
+.progress{
+  margin:16px 0;
+  height:6px;
+  border:1px solid var(--green);
+}
+.bar{
+  width:0%;
+  height:100%;
+  background:var(--green);
+}
+
+/* terminal log */
+.terminal{
+  border:1px solid var(--green);
+  padding:10px;
+  font-size:13px;
+  line-height:1.4;
+  min-height:140px;
+  white-space:pre-line;
+}
+
+/* watermark N × J */
+.watermark{
+  position:fixed;
+  right:14px;
+  bottom:10px;
+  font-size:14px;
+  opacity:.7;
+  letter-spacing:2px;
+  text-shadow:0 0 8px rgba(0,255,120,.9);
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap glow">
+  <div class="title">&gt; TARGET NETWORK</div>
+
+  <label>SSID</label>
+  <input type="text" value="Hayangwae">
+
+  <label>Tipe Keamanan</label>
+  <select>
+    <option>WPA2-Personal</option>
+    <option>WPA3-Personal</option>
+  </select>
+
+  <button onclick="runSim()">DAPATKAN PASSWORD</button>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="terminal" id="term">
+&gt;&gt; Menunggu perintah...
+  </div>
+</div>
+
+<div class="watermark">N × J</div>
+
+<script>
+const term = document.getElementById("term");
+const bar  = document.getElementById("bar");
+
+function randPass(len){
+  const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#";
+  let r="";
+  for(let i=0;i<len;i++) r+=c[Math.floor(Math.random()*c.length)];
+  return r;
+}
+
+function log(t){
+  term.textContent += "\n" + t;
+  term.scrollTop = term.scrollHeight;
+}
+
+function runSim(){
+  term.textContent=">> Menjalankan algoritma PBKDF2 (4096 iterations)";
+  bar.style.width="0%";
+
+  setTimeout(()=>{bar.style.width="25%"; log(">> Menguji candidate passphrase...")},800);
+  setTimeout(()=>{bar.style.width="55%"; log(">> Validasi hash terhadap handshake")},1600);
+  setTimeout(()=>{
+    bar.style.width="100%";
+    log(">> Password cocok ditemukan");
+    log(">> KEY : " + randPass(12));
+  },2400);
+}
+</script>
+
+</body>
+</html>
